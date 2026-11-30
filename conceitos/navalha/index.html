@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navalha Barber Club · Barbearia em Diadema (site-conceito)</title>
+<meta name="description" content="Site-conceito criado por Rian Cruz: barbearia com agendamento pelo WhatsApp, cardápio de serviços e plano mensal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#11100e">
+<style>
+@font-face{font-family:"Fraunces";src:url(../../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--preto:#11100e;--grafite:#1b1a17;--linha:#2f2c27;--creme:#efe6d6;--suave:#a69d8e;--latao:#c9a24a;--latao2:#e2c070}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 "Instrument",system-ui,sans-serif;color:var(--creme);background:var(--preto);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Fraunces",serif;font-weight:500;line-height:1;letter-spacing:-.015em;font-variation-settings:"opsz" 144,"SOFT" 30}
+.conceito{background:var(--latao);color:var(--preto);font-size:13px;text-align:center;padding:9px 16px}
+.conceito a{font-weight:600}
+.cap{font:700 14px "Barlow";letter-spacing:.24em;text-transform:uppercase;color:var(--latao)}
+header{position:absolute;top:0;left:0;right:0;z-index:3}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.marca{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.marca b{font:600 26px "Fraunces";font-style:italic;letter-spacing:-.01em}
+.marca span{font:700 11px "Barlow";letter-spacing:.42em;color:var(--latao);margin-top:4px}
+nav{display:flex;gap:30px;font:700 15px "Barlow";letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;color:#d8cfbf}
+nav a:hover{color:var(--latao2)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--latao);color:var(--preto);text-decoration:none;font:700 16px "Barlow";letter-spacing:.14em;text-transform:uppercase;padding:16px 26px;border-radius:3px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--latao2);transform:translateY(-2px)}
+.btn.vazado{background:transparent;color:var(--creme);border:1px solid #efe6d655}
+.btn.vazado:hover{border-color:var(--latao);color:var(--latao2)}
+@media(max-width:860px){nav{display:none}}
+/* topo */
+.topo{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden}
+.topo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.7) contrast(1.05)}
+.topo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11100ef2 0,#11100eb8 45%,#11100e33 100%),linear-gradient(0deg,#11100e 0,transparent 40%)}
+.topo>.wrap{position:relative;z-index:2;padding:140px 0 76px}
+.topo h1{font-size:clamp(54px,9vw,128px);font-weight:400;margin:20px 0 22px;max-width:9ch}
+.topo h1 i{color:var(--latao2);font-weight:300}
+.topo p{max-width:38ch;color:#d8cfbf;font-size:clamp(17px,1.5vw,20px)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.info{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap;font-size:15px;color:var(--suave)}
+.info b{display:block;color:var(--creme);font-weight:600}
+@media(max-width:700px){.topo:after{background:linear-gradient(0deg,#11100e 0,#11100ee6 55%,#11100e66 100%)}.topo{min-height:auto}.topo>.wrap{padding-top:300px}}
+/* seções */
+section{padding:96px 0}
+h2{font-size:clamp(40px,5.4vw,72px);margin:14px 0 20px}
+h2 i{color:var(--latao2);font-weight:300}
+.lede{color:var(--suave);max-width:50ch}
+/* cardápio */
+.cardapio{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:52px}
+.grupo h3{font:700 16px "Barlow";letter-spacing:.24em;text-transform:uppercase;color:var(--latao);padding-bottom:14px;border-bottom:1px solid var(--linha);margin-bottom:6px}
+.item{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.item div{flex:1}
+.item strong{font:500 24px "Fraunces";display:flex;align-items:baseline;gap:12px}
+.item strong:after{content:"";flex:1;border-bottom:1px dotted #efe6d640;transform:translateY(-6px)}
+.item small{display:block;color:var(--suave);font-size:15px;margin-top:4px}
+.item em{font:500 24px "Fraunces";font-style:normal;color:var(--latao2);white-space:nowrap}
+@media(max-width:820px){.cardapio{grid-template-columns:1fr;gap:40px}}
+/* clube */
+.clube{background:var(--grafite);border-block:1px solid var(--linha)}
+.clube .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cartao{position:relative;border:1px solid var(--latao);border-radius:6px;padding:40px;background:linear-gradient(150deg,#26231e,#161512)}
+.cartao:before{content:"";position:absolute;inset:8px;border:1px solid #c9a24a44;border-radius:3px;pointer-events:none}
+.cartao .preco{font:400 76px/1 "Fraunces";margin:16px 0 4px}
+.cartao .preco small{font-size:22px;color:var(--suave)}
+.cartao ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.cartao li{display:flex;gap:12px;color:#d8cfbf}
+.cartao li:before{content:"✦";color:var(--latao)}
+@media(max-width:860px){.clube .wrap{grid-template-columns:1fr}}
+/* espaço */
+.fotos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:280px 280px;gap:14px;margin-top:48px}
+.fotos figure{position:relative;overflow:hidden;border-radius:4px}
+.fotos figure:first-child{grid-row:span 2}
+.fotos img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);transition:transform .6s}
+.fotos figure:hover img{transform:scale(1.04)}
+.fotos figcaption{position:absolute;left:16px;bottom:14px;font:700 13px "Barlow";letter-spacing:.2em;text-transform:uppercase;background:#11100ecc;padding:6px 10px}
+@media(max-width:700px){.fotos{grid-template-columns:1fr;grid-template-rows:340px 220px 220px}.fotos figure:first-child{grid-row:auto}}
+.barbeiros{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.barbeiro{border-top:1px solid var(--latao);padding-top:20px}
+.barbeiro b{font:500 28px "Fraunces"}
+.barbeiro span{display:block;font:700 13px "Barlow";letter-spacing:.2em;text-transform:uppercase;color:var(--latao);margin:6px 0 10px}
+.barbeiro p{color:var(--suave);font-size:16px}
+@media(max-width:760px){.barbeiros{grid-template-columns:1fr}}
+/* prova */
+.citacao{max-width:900px;margin:0 auto;text-align:center}
+.citacao p{font:300 clamp(28px,3.6vw,44px)/1.2 "Fraunces";font-style:italic}
+.citacao span{display:block;margin-top:22px;color:var(--suave);font-size:15px}
+.citacao small{display:block;margin-top:10px;color:#7d7568;font-size:13px}
+/* horário */
+.visita .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.horas{width:100%;border-collapse:collapse;margin-top:12px}
+.horas td{padding:14px 0;border-bottom:1px solid var(--linha);font-size:17px}
+.horas td:last-child{text-align:right;font-family:"Fraunces";font-size:20px}
+.horas tr.hoje td{color:var(--latao2)}
+.mapa{border:1px solid var(--linha);border-radius:4px;min-height:280px;background:
+ repeating-linear-gradient(0deg,transparent 0 38px,#ffffff08 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,#ffffff08 38px 39px),var(--grafite);
+ position:relative;display:grid;place-items:center;text-align:center;padding:30px}
+.mapa .pino{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--latao);margin:0 auto 18px;box-shadow:0 0 0 10px #c9a24a22}
+.mapa b{font:500 24px "Fraunces";display:block}
+.mapa span{color:var(--suave);font-size:15px}
+@media(max-width:820px){.visita .wrap{grid-template-columns:1fr}}
+.fecho{text-align:center;background:radial-gradient(600px 300px at 50% 100%,#c9a24a22,transparent),var(--preto);border-top:1px solid var(--linha)}
+.fecho h2{max-width:14ch;margin-inline:auto}
+.fecho p{color:var(--suave);margin:0 auto 32px;max-width:40ch}
+footer{border-top:1px solid var(--linha);padding:30px 0;color:#7d7568;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--creme)}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px #0008}
+.flutua svg{width:30px;height:30px;fill:#fff}
+:focus-visible{outline:2px solid var(--latao2);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="conceito">Site-conceito criado por <b>Rian Cruz</b> · a Navalha Barber Club é um negócio fictício. <a href="../../">Ver portfólio →</a></div>
+
+
+<main>
+<section class="topo" style="padding:0">
+<header><div class="wrap">
+  <a class="marca" href="#"><b>Navalha</b><span>BARBER CLUB</span></a>
+  <nav><a href="#servicos">Serviços</a><a href="#clube">Clube</a><a href="#casa">A casa</a><a href="#visita">Horários</a></nav>
+  <a class="btn wa" href="#" style="padding:12px 18px;font-size:14px">Agendar</a>
+</div></header>
+  <img src="img/corte.webp" alt="Barbeiro finalizando um corte na cadeira" fetchpriority="high">
+  <div class="wrap">
+    <span class="cap">Diadema · desde 2019</span>
+    <h1>Corte limpo. <i>Conversa boa.</i></h1>
+    <p>Barbearia de bairro com acabamento de primeira. Você agenda pelo WhatsApp, chega na hora e senta na cadeira. Sem fila, sem espera.</p>
+    <div class="acoes"><a class="btn wa" href="#">Agendar meu horário</a><a class="btn vazado" href="#servicos">Ver serviços e preços</a></div>
+    <div class="info"><div><b>Seg a sáb</b>9h às 20h</div><div><b>Centro de Diadema</b>a 2 min do terminal</div><div><b>Pix e cartão</b>em todos os serviços</div></div>
+  </div>
+</section>
+
+<section id="servicos"><div class="wrap">
+  <span class="cap">O cardápio</span>
+  <h2>Serviços <i>e valores</i></h2>
+  <p class="lede">Preço na vitrine, sem surpresa no fim. Todo corte inclui lavagem e finalização.</p>
+  <div class="cardapio">
+    <div class="grupo"><h3>Cabelo</h3>
+      <div class="item"><div><strong>Corte</strong><small>Tesoura ou máquina, do clássico ao degradê</small></div><em>R$ 45</em></div>
+      <div class="item"><div><strong>Degradê navalhado</strong><small>Acabamento na navalha e desenho da nuca</small></div><em>R$ 50</em></div>
+      <div class="item"><div><strong>Corte infantil</strong><small>Até 12 anos, com paciência de sobra</small></div><em>R$ 35</em></div>
+      <div class="item"><div><strong>Pigmentação</strong><small>Disfarça falhas e realça o desenho</small></div><em>R$ 30</em></div>
+    </div>
+    <div class="grupo"><h3>Barba e combos</h3>
+      <div class="item"><div><strong>Barba completa</strong><small>Toalha quente, navalha e balm</small></div><em>R$ 35</em></div>
+      <div class="item"><div><strong>Corte + barba</strong><small>O combo mais pedido da casa</small></div><em>R$ 70</em></div>
+      <div class="item"><div><strong>Sobrancelha</strong><small>Na navalha ou na pinça</small></div><em>R$ 15</em></div>
+      <div class="item"><div><strong>Dia do noivo</strong><small>Corte, barba, hidratação e uma dose por conta da casa</small></div><em>R$ 150</em></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="clube" class="clube"><div class="wrap">
+  <div>
+    <span class="cap">Clube Navalha</span>
+    <h2>Sempre na régua, <i>por um valor fixo.</i></h2>
+    <p class="lede">Para quem corta a cada duas semanas: um plano mensal que sai mais barato que o avulso e garante horário reservado.</p>
+  </div>
+  <div class="cartao">
+    <span class="cap">Plano mensal</span>
+    <div class="preco">R$ 129<small>/mês</small></div>
+    <ul><li>Cortes ilimitados (1 por semana)</li><li>Barba toda semana com 50% de desconto</li><li>Horário fixo reservado para você</li><li>Sem fidelidade: cancela quando quiser</li></ul>
+    <a class="btn wa" href="#">Quero entrar no clube</a>
+  </div>
+</div></section>
+
+<section id="casa"><div class="wrap">
+  <span class="cap">A casa</span>
+  <h2>Cadeira de couro, <i>playlist boa</i> e café passado.</h2>
+  <div class="fotos">
+    <figure><img src="img/salao.webp" alt="Salão da barbearia com cadeiras e espelhos"><figcaption>O salão</figcaption></figure>
+    <figure><img src="img/cadeiras.webp" alt="Fileira de cadeiras de barbeiro clássicas"><figcaption>As cadeiras</figcaption></figure>
+    <figure><img src="img/corte.webp" alt="Barbeiro trabalhando" style="object-position:50% 25%"><figcaption>O ofício</figcaption></figure>
+  </div>
+  <div class="barbeiros">
+    <div class="barbeiro"><b>Léo</b><span>Fundador · degradê</span><p>Doze anos de cadeira e a mão mais firme da casa para degradê e navalhado.</p></div>
+    <div class="barbeiro"><b>Thiago</b><span>Barba e clássicos</span><p>Especialista em barba com toalha quente e cortes clássicos de tesoura.</p></div>
+    <div class="barbeiro"><b>Rafa</b><span>Desenhos e infantil</span><p>Freestyle, pigmentação e o barbeiro preferido da criançada.</p></div>
+  </div>
+</div></section>
+
+<section class="clube" style="padding:84px 0"><div class="wrap" style="display:block">
+  <div class="citacao">
+    <p>“Corto aqui há três anos. Agendo pelo WhatsApp no almoço e às sete estou na cadeira, sem esperar.”</p>
+    <span>★★★★★ · Cliente do clube</span>
+    <small>Avaliação ilustrativa deste site-conceito. No site do cliente, entram as avaliações reais do Google.</small>
+  </div>
+</div></section>
+
+<section id="visita" class="visita"><div class="wrap">
+  <div>
+    <span class="cap">Horários</span>
+    <h2>Passa <i>aqui.</i></h2>
+    <table class="horas" id="horas">
+      <tr data-d="1"><td>Segunda a sexta</td><td>9h – 20h</td></tr>
+      <tr data-d="6"><td>Sábado</td><td>8h – 18h</td></tr>
+      <tr data-d="0"><td>Domingo</td><td>Fechado</td></tr>
+    </table>
+  </div>
+  <div class="mapa"><div><div class="pino"></div><b>Centro de Diadema</b><span>No site do cliente, aqui entra o mapa do Google<br>com o endereço e o botão “Como chegar”.</span></div></div>
+</div></section>
+
+<section class="fecho"><div class="wrap">
+  <span class="cap">Sua vez</span>
+  <h2>A cadeira está <i>te esperando.</i></h2>
+  <p>Escolha o dia e o barbeiro pelo WhatsApp. A confirmação chega na hora.</p>
+  <a class="btn wa" href="#">Agendar pelo WhatsApp</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Navalha Barber Club · negócio fictício de demonstração · fotos: Pexels</span><span>Site-conceito por <a href="../../">Rian Cruz | Sites Profissionais</a></span></div></footer>
+<a class="flutua wa" href="#" aria-label="Agendar pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+const msg="Oi, Rian! Vi o site-conceito da Navalha Barber Club (barbearia) e quero um site assim para o meu negócio.";
+document.querySelectorAll("a.wa").forEach(a=>{a.href="https://wa.me/5511969549960?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener"});
+const d=new Date().getDay(),alvo=d===0?"0":d===6?"6":"1";
+document.querySelector('#horas tr[data-d="'+alvo+'"]').classList.add("hoje");
+</script>
+</body>
+</html>
