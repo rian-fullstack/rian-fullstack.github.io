@@ -7,12 +7,13 @@
 <meta name="description" content="Site-conceito criado por Rian Cruz: clínica de estética com avaliação, tratamentos e agendamento pelo WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f5efe8">
+<link rel="preload" href="../../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Fraunces";src:url(../../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../../fonts/fraunces.woff2) format("woff2");font-weight:300 500;font-display:swap}
 @font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--porc:#f5efe8;--papel:#fbf8f4;--tinta:#2a1c22;--suave:#6f5f64;--linha:#e6dbd0;--terra:#a85a43;--terra2:#c47a5f;--rosa:#ead3c8;--salvia:#8fa192}
+:root{--porc:#f5efe8;--papel:#fbf8f4;--tinta:#2a1c22;--suave:#6f5f64;--linha:#e6dbd0;--terra:#93452d;--terra2:#c47a5f;--rosa:#ead3c8;--salvia:#8fa192}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:400 17px/1.65 "Instrument",system-ui,sans-serif;color:var(--tinta);background:var(--porc);-webkit-font-smoothing:antialiased}
@@ -84,7 +85,7 @@ h2{font-size:clamp(40px,5vw,64px);margin:14px 0 18px;max-width:17ch}
 .dep{text-align:center}
 .dep blockquote{font:300 clamp(28px,3.4vw,42px)/1.25 "Fraunces";font-style:italic;max-width:24ch;margin:0 auto;font-variation-settings:"opsz" 144,"SOFT" 100}
 .dep span{display:block;margin-top:20px;color:var(--suave);font-size:15px}
-.dep small{display:block;margin-top:8px;color:#9b8b8f;font-size:13px}
+.dep small{display:block;margin-top:8px;color:#7a686d;font-size:13px}
 /* fecho */
 .fecho{background:var(--tinta);color:var(--papel);border-radius:40px 40px 0 0}
 .fecho .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
@@ -102,6 +103,9 @@ footer a{color:var(--papel)}
 .flutua{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px #2a1c2244}
 .flutua svg{width:30px;height:30px;fill:#fff}
 :focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.flutua{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.flutua.ver{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:700px){.flutua{width:52px;height:52px;right:14px;bottom:14px}.flutua svg{width:27px;height:27px}footer{padding-bottom:84px!important}}
 </style>
 </head>
 <body>
@@ -187,6 +191,11 @@ footer a{color:var(--papel)}
 <script>
 const msg="Oi, Rian! Vi o site-conceito do Studio Bella (estética) e quero um site assim para o meu negócio.";
 document.querySelectorAll("a.wa").forEach(a=>{a.href="https://wa.me/5511969549960?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("a.wa").forEach(a=>a.dataset.goatcounterClick="whatsapp-bella");
+const fl=document.querySelector(".flutua");
+const mostra=()=>fl&&fl.classList.toggle("ver",scrollY>innerHeight*.6);
+addEventListener("scroll",mostra,{passive:true});mostra();
 </script>
+<script data-goatcounter="https://riancruz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -7,8 +7,9 @@
 <meta name="description" content="Site-conceito criado por Rian Cruz: barbearia com agendamento pelo WhatsApp, cardápio de serviços e plano mensal.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#11100e">
+<link rel="preload" href="../../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Fraunces";src:url(../../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../../fonts/fraunces.woff2) format("woff2");font-weight:300 500;font-display:swap}
 @font-face{font-family:"Barlow";src:url(../../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument";src:url(../../fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -92,7 +93,7 @@ h2 i{color:var(--latao2);font-weight:300}
 .citacao{max-width:900px;margin:0 auto;text-align:center}
 .citacao p{font:300 clamp(28px,3.6vw,44px)/1.2 "Fraunces";font-style:italic}
 .citacao span{display:block;margin-top:22px;color:var(--suave);font-size:15px}
-.citacao small{display:block;margin-top:10px;color:#7d7568;font-size:13px}
+.citacao small{display:block;margin-top:10px;color:#a0978a;font-size:13px}
 /* horário */
 .visita .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .horas{width:100%;border-collapse:collapse;margin-top:12px}
@@ -109,12 +110,15 @@ h2 i{color:var(--latao2);font-weight:300}
 .fecho{text-align:center;background:radial-gradient(600px 300px at 50% 100%,#c9a24a22,transparent),var(--preto);border-top:1px solid var(--linha)}
 .fecho h2{max-width:14ch;margin-inline:auto}
 .fecho p{color:var(--suave);margin:0 auto 32px;max-width:40ch}
-footer{border-top:1px solid var(--linha);padding:30px 0;color:#7d7568;font-size:14px}
+footer{border-top:1px solid var(--linha);padding:30px 0;color:#a0978a;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--creme)}
 .flutua{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px #0008}
 .flutua svg{width:30px;height:30px;fill:#fff}
 :focus-visible{outline:2px solid var(--latao2);outline-offset:3px}
+.flutua{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.flutua.ver{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:700px){.flutua{width:52px;height:52px;right:14px;bottom:14px}.flutua svg{width:27px;height:27px}footer{padding-bottom:84px!important}}
 </style>
 </head>
 <body>
@@ -223,6 +227,11 @@ const msg="Oi, Rian! Vi o site-conceito da Navalha Barber Club (barbearia) e que
 document.querySelectorAll("a.wa").forEach(a=>{a.href="https://wa.me/5511969549960?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener"});
 const d=new Date().getDay(),alvo=d===0?"0":d===6?"6":"1";
 document.querySelector('#horas tr[data-d="'+alvo+'"]').classList.add("hoje");
+document.querySelectorAll("a.wa").forEach(a=>a.dataset.goatcounterClick="whatsapp-navalha");
+const fl=document.querySelector(".flutua");
+const mostra=()=>fl&&fl.classList.toggle("ver",scrollY>innerHeight*.6);
+addEventListener("scroll",mostra,{passive:true});mostra();
 </script>
+<script data-goatcounter="https://riancruz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
