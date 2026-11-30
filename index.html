@@ -131,6 +131,7 @@ h2{font-size:clamp(38px,5vw,64px);font-weight:740;font-stretch:88%;margin:14px 0
 @media(max-width:900px){.duas{grid-template-columns:1fr}}
 /* sobre */
 .sobre{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:28px;padding:clamp(26px,4vw,48px)}
+.sobre .retrato{width:140px;height:140px;border-radius:32px;object-fit:cover;box-shadow:0 0 0 6px var(--papel),0 0 0 7px var(--linha)}
 .sobre .monograma{width:120px;height:120px;border-radius:30px;background:var(--tinta);color:var(--papel);display:flex;align-items:center;justify-content:center;font:800 48px "Bricolage";letter-spacing:-.05em}
 .sobre .monograma i{font-style:normal;color:var(--ambar)}
 .sobre h2{font-size:clamp(30px,3.6vw,44px);max-width:none;margin-top:8px}
@@ -252,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section style="padding-top:0"><div class="wrap">
   <div class="sobre">
-    <div class="monograma">R<i>C</i></div>
+    <img class="retrato" src="img/rian.webp" alt="Foto de Rian Cruz" width="200" height="200" loading="lazy">
     <div>
       <span class="cap">Quem faz</span>
       <h2>Prazer, sou o Rian.</h2>
